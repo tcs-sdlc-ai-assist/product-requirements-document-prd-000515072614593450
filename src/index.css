@@ -1,0 +1,255 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /*
+   * Design tokens — Blog SPA Platform
+   * Minimalist house style: teal accent (~hue 178), warm-whisper neutral ramp
+   * All values are space-separated RGB channels for alpha-capability
+   */
+
+  :root {
+    /* Semantic role tokens — light theme */
+    --color-background: 255 255 255;
+    --color-surface: 255 255 255;
+    --color-surface-raised: 249 250 251;
+    --color-foreground: 17 24 39;
+    --color-foreground-muted: 107 114 128;
+    --color-border: 229 231 235;
+    --color-ring: 15 148 136;
+
+    /* Primary — teal accent scale (hue ~178, OKLCH-derived) */
+    --color-primary-50: 240 253 250;
+    --color-primary-100: 204 251 241;
+    --color-primary-200: 153 246 228;
+    --color-primary-300: 94 234 212;
+    --color-primary-400: 45 212 191;
+    --color-primary-500: 20 184 166;
+    --color-primary-600: 15 148 136;
+    --color-primary-700: 17 119 110;
+    --color-primary-800: 19 95 89;
+    --color-primary-900: 20 78 74;
+    --color-primary-950: 4 47 46;
+
+    /* Secondary — muted neutral scale (warm-whisper grey) */
+    --color-secondary-50: 249 250 251;
+    --color-secondary-100: 243 244 246;
+    --color-secondary-200: 229 231 235;
+    --color-secondary-300: 209 213 219;
+    --color-secondary-400: 156 163 175;
+    --color-secondary-500: 107 114 128;
+    --color-secondary-600: 75 85 99;
+    --color-secondary-700: 55 65 81;
+    --color-secondary-800: 31 41 55;
+    --color-secondary-900: 17 24 39;
+    --color-secondary-950: 3 7 18;
+
+    /* Neutral scale (warm-whisper grey, perceptually even steps) */
+    --color-neutral-50: 250 250 249;
+    --color-neutral-100: 245 245 244;
+    --color-neutral-200: 231 231 228;
+    --color-neutral-300: 214 214 210;
+    --color-neutral-400: 163 163 158;
+    --color-neutral-500: 120 120 115;
+    --color-neutral-600: 87 87 83;
+    --color-neutral-700: 68 68 64;
+    --color-neutral-800: 41 41 38;
+    --color-neutral-900: 28 28 26;
+    --color-neutral-950: 12 12 11;
+
+    /* Status — desaturated semantic colors */
+    --color-success: 22 163 74;
+    --color-success-foreground: 21 128 61;
+    --color-success-background: 240 253 244;
+
+    --color-warning: 202 138 4;
+    --color-warning-foreground: 161 98 7;
+    --color-warning-background: 254 252 232;
+
+    --color-error: 220 38 38;
+    --color-error-foreground: 185 28 28;
+    --color-error-background: 254 242 242;
+
+    --color-info: 37 99 235;
+    --color-info-foreground: 29 78 216;
+    --color-info-background: 239 246 255;
+  }
+
+  .dark {
+    /* Semantic role tokens — dark theme (true neutral dark) */
+    --color-background: 10 10 10;
+    --color-surface: 20 20 20;
+    --color-surface-raised: 32 32 32;
+    --color-foreground: 245 245 245;
+    --color-foreground-muted: 163 163 163;
+    --color-border: 38 38 38;
+    --color-ring: 45 212 191;
+
+    /* Primary — teal accent scale (dark mode, slightly brighter) */
+    --color-primary-50: 4 47 46;
+    --color-primary-100: 20 78 74;
+    --color-primary-200: 19 95 89;
+    --color-primary-300: 17 119 110;
+    --color-primary-400: 15 148 136;
+    --color-primary-500: 20 184 166;
+    --color-primary-600: 45 212 191;
+    --color-primary-700: 94 234 212;
+    --color-primary-800: 153 246 228;
+    --color-primary-900: 204 251 241;
+    --color-primary-950: 240 253 250;
+
+    /* Secondary — muted neutral scale (dark mode) */
+    --color-secondary-50: 3 7 18;
+    --color-secondary-100: 17 24 39;
+    --color-secondary-200: 31 41 55;
+    --color-secondary-300: 55 65 81;
+    --color-secondary-400: 75 85 99;
+    --color-secondary-500: 107 114 128;
+    --color-secondary-600: 156 163 175;
+    --color-secondary-700: 209 213 219;
+    --color-secondary-800: 229 231 235;
+    --color-secondary-900: 243 244 246;
+    --color-secondary-950: 249 250 251;
+
+    /* Neutral scale (dark mode) */
+    --color-neutral-50: 12 12 11;
+    --color-neutral-100: 28 28 26;
+    --color-neutral-200: 41 41 38;
+    --color-neutral-300: 68 68 64;
+    --color-neutral-400: 87 87 83;
+    --color-neutral-500: 120 120 115;
+    --color-neutral-600: 163 163 158;
+    --color-neutral-700: 214 214 210;
+    --color-neutral-800: 231 231 228;
+    --color-neutral-900: 245 245 244;
+    --color-neutral-950: 250 250 249;
+
+    /* Status — desaturated semantic colors (dark mode) */
+    --color-success: 34 197 94;
+    --color-success-foreground: 74 222 128;
+    --color-success-background: 20 53 27;
+
+    --color-warning: 234 179 8;
+    --color-warning-foreground: 250 204 21;
+    --color-warning-background: 54 43 8;
+
+    --color-error: 239 68 68;
+    --color-error-foreground: 248 113 113;
+    --color-error-background: 55 20 20;
+
+    --color-info: 59 130 246;
+    --color-info-foreground: 96 165 250;
+    --color-info-background: 23 37 63;
+  }
+
+  /* ── Base typography ── */
+
+  html {
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans text-base leading-relaxed;
+  }
+
+  h1 {
+    @apply text-4xl font-semibold leading-tight tracking-tight text-foreground;
+  }
+
+  h2 {
+    @apply text-3xl font-semibold leading-tight tracking-tight text-foreground;
+  }
+
+  h3 {
+    @apply text-2xl font-medium leading-snug text-foreground;
+  }
+
+  h4 {
+    @apply text-xl font-medium leading-snug text-foreground;
+  }
+
+  p {
+    @apply leading-relaxed;
+    max-width: 75ch;
+  }
+
+  a {
+    @apply text-primary-600 underline-offset-2 hover:underline transition-colors duration-150 ease-out;
+  }
+
+  .dark a {
+    @apply text-primary-400;
+  }
+
+  /* ── Form elements ── */
+
+  input,
+  textarea,
+  select {
+    @apply rounded border border-border bg-surface px-3 py-2 text-foreground placeholder:text-foreground-muted;
+    @apply transition-colors duration-150 ease-out;
+  }
+
+  input:focus,
+  textarea:focus,
+  select:focus {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background border-ring;
+  }
+
+  input:disabled,
+  textarea:disabled,
+  select:disabled {
+    @apply opacity-50 cursor-not-allowed;
+  }
+
+  /* ── Selection ── */
+
+  ::selection {
+    @apply bg-primary-100 text-primary-900;
+  }
+
+  .dark ::selection {
+    @apply bg-primary-900 text-primary-100;
+  }
+
+  /* ── Reduced motion ── */
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  /* ── Tabular numerics for aligned figures ── */
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ── Scrollbar styling (subtle) ── */
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-neutral-300 rounded-full;
+  }
+
+  .dark ::-webkit-scrollbar-thumb {
+    @apply bg-neutral-700;
+  }
+}
